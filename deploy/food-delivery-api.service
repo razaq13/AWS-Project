@@ -1,0 +1,25 @@
+[Unit]
+Description=CraveCloud Food Delivery Flask API (Gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/cravecloud/backend
+EnvironmentFile=/opt/cravecloud/backend/.env
+ExecStart=/opt/cravecloud/backend/.venv/bin/gunicorn -c /opt/cravecloud/deploy/gunicorn.conf.py wsgi:app
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+# Process hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadOnlyPaths=/opt/cravecloud/backend
+
+[Install]
+WantedBy=multi-user.target

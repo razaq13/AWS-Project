@@ -1,0 +1,33 @@
+{
+  "security_group_name": "cravecloud-ec2-sg",
+  "description": "Least-privilege security group for CraveCloud web + reverse proxy host",
+  "inbound_rules": [
+    {
+      "protocol": "tcp",
+      "port": 80,
+      "source": "0.0.0.0/0",
+      "purpose": "Public HTTP access via Nginx (redirects to HTTPS when TLS is configured)"
+    },
+    {
+      "protocol": "tcp",
+      "port": 443,
+      "source": "0.0.0.0/0",
+      "purpose": "Public HTTPS access when domain + TLS certificate are configured"
+    },
+    {
+      "protocol": "tcp",
+      "port": 22,
+      "source": "<YOUR_TRUSTED_PUBLIC_IP>/32",
+      "purpose": "Restricted SSH administration ONLY from your personal IP (NEVER 0.0.0.0/0)"
+    }
+  ],
+  "prohibited_inbound_ports": [5000, 5173, 8000],
+  "outbound_rules": [
+    {
+      "protocol": "tcp",
+      "port": 443,
+      "destination": "0.0.0.0/0",
+      "purpose": "Outbound HTTPS calls to Amazon DynamoDB, Amazon SNS, and OS package updates"
+    }
+  ]
+}
